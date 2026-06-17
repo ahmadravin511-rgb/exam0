@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAVINSTORE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        utama: '#2563eb',
+                        utamaTua: '#1d4ed8',
+                        abuLatar: '#111827',
+                        abuPanel: '#1f2937',
+                        abuPanel2: '#374151',
+                        abuTeks: '#d1d5db',
+                        garis: 'rgba(255,255,255,0.08)',
+                        sold: '#dc2626'
+                    },
+                    boxShadow: {
+                        panel: '0 12px 40px rgba(0,0,0,.28)',
+                        neon: '0 0 0 1px rgba(37,99,235,.14), 0 16px 36px rgba(37,99,235,.16)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .scroll-hide { -ms-overflow-style: none; scrollbar-width: none; }
+            .scroll-hide::-webkit-scrollbar { display: none; }
+            .glass { @apply bg-white/5 backdrop-blur-md border border-white/10; }
+            .panel { @apply bg-abuPanel/90 border border-garis shadow-panel; }
+            .panel-glow { @apply bg-gradient-to-br from-[#1e2744] via-abuPanel to-[#171d31] border border-white/10 shadow-panel; }
+            .nav-active { @apply text-white bg-utama/20 border border-utama/30; }
+        }
+    </style>
+</head>
+<body class="bg-abuLatar text-abuTeks min-h-screen font-sans bg-[radial-gradient(circle_at_top,_rgba(37,99,235,0.18),_transparent_28%),linear-gradient(180deg,#111827_0%,#0f172a_100%)]">
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[36rem] h-[36rem] rounded-full bg-utama/10 blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 w-72 h-72 rounded-full bg-blue-900/20 blur-3xl"></div>
+    </div>
+
+    <main class="relative">
+        <section id="home" class="page min-h-screen px-4 py-6 pb-24">
+            <div class="max-w-md mx-auto">
+                <div class="flex items-center justify-between mb-5">
+                    <div>
+                        <p class="text-xs uppercase tracking-[0.3em] text-blue-200/70">RAVINSTORE</p>
+                        <h1 class="text-2xl font-bold text-white">Jual akun game premium</h1>
+                    </div>
+                    <div id="badgeAdminHome" class="hidden px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 text-xs border border-emerald-400/20">
+                        Admin permanen aktif
+                    </div>
+                </div>
+
+                <div class="panel-glow rounded-[28px] overflow-hidden shadow-neon mb-4">
+                    <div class="grid grid-cols-[1.15fr_0.85fr] min-h-[240px]">
+                        <div class="p-5 flex flex-col justify-between">
+                            <div>
+                                <p class="text-xs text-blue-200/70 mb-2">Store akun premium terpercaya</p>
+                                <h2 class="text-3xl font-extrabold text-white leading-tight">RAVINSTORE</h2>
+                                <p class="text-sm text-abuTeks/85 mt-3">
+                                    Home dipisah dari katalog. Tinggal tekan menu <span class="text-white font-semibold">Produk</span> untuk masuk ke halaman stok akun.
+                                </p>
+                            </div>
+                            <div class="flex gap-2 mt-5">
+                                <a href="https://wa.me/6285894266605" target="_blank" class="px-4 py-2 rounded-xl bg-utama hover:bg-utamaTua text-white text-sm font-semibold transition-colors">
+                                    WA Resmi
+                                </a>
+                                <a href="#produk" class="px-4 py-2 rounded-xl bg-white/8 hover:bg-white/12 border border-white/10 text-sm font-semibold transition-colors">
+                                    Stok Akun
+                                </a>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <img src="./assets/ravinstore-logo.jpg" alt="Logo RAVINSTORE" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-abuPanel/30 via-transparent to-transparent"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel rounded-2xl px-4 py-3 mb-4">
+                    <div class="flex items-center gap-3 rounded-2xl bg-white/5 border border-white/10 px-4 py-3">
+                        <i class="fa fa-search text-abuTeks/40"></i>
+                        <span class="text-sm text-abuTeks/55">Cari akun Free Fire, MLBB, eFootball...</span>
+                    </div>
+                    <div class="flex gap-2 overflow-x-auto scroll-hide pt-3">
+                        <span class="px-3 py-1.5 rounded-full text-xs bg-utama/15 text-blue-200 border border-utama/20 whitespace-nowrap">⚡ MLBB</span>
+                        <span class="px-3 py-1.5 rounded-full text-xs bg-white/5 border border-white/10 whitespace-nowrap">🔥 Free Fire</span>
+                        <span class="px-3 py-1.5 rounded-full text-xs bg-white/5 border border-white/10 whitespace-nowrap">⚽ eFootball</span>
+                        <span class="px-3 py-1.5 rounded-full text-xs bg-white/5 border border-white/10 whitespace-nowrap">📦 Stok Akun</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 mb-5">
+                    <a href="https://wa.me/6285894266605" target="_blank" class="panel rounded-[24px] p-4 hover:border-utama/40 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-green-500/15 text-green-400 flex items-center justify-center mb-3">
+                            <i class="fa fa-whatsapp text-lg"></i>
+                        </div>
+                        <h3 class="text-white font-semibold">WA Resmi</h3>
+                        <p class="text-xs text-abuTeks/70 mt-1">Klik untuk langsung chat admin.</p>
+                    </a>
+
+                    <a href="https://whatsapp.com/channel/0029Vb8b8aJEKyZNUUsoBs1w" target="_blank" class="panel rounded-[24px] p-4 hover:border-utama/40 transition-colors">
+                        <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-300 flex items-center justify-center mb-3">
+                            <i class="fa fa-bullhorn text-lg"></i>
+                        </div>
+                        <h3 class="text-white font-semibold">Saluran WA</h3>
+                        <p class="text-xs text-abuTeks/70 mt-1">Info terbaru dan update stok.</p>
+                    </a>
+
+                    <a href="#produk" class="panel rounded-[24px] p-4 hover:border-utama/40 transition-colors col-span-2">
+                        <div class="flex items-center justify-between gap-4">
+                            <div>
+                                <h3 class="text-white font-semibold text-lg">Masuk ke stok akun</h3>
+                                <p class="text-sm text-abuTeks/70 mt-1">Halaman produk terpisah dari home. Tidak perlu scroll ke bawah.</p>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-utama/15 text-utama flex items-center justify-center shrink-0">
+                                <i class="fa fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="panel rounded-[28px] p-4 mb-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-white font-semibold">Info terbaru</h3>
+                        <span class="text-xs text-abuTeks/60">RAVINSTORE</span>
+                    </div>
+                    <div class="flex gap-3 overflow-x-auto scroll-hide pb-1">
+                        <div class="w-40 shrink-0 rounded-[22px] overflow-hidden border border-white/10 bg-white/5">
+                            <img src="./assets/ravinstore-logo.jpg" alt="Info Ravinstore 1" class="w-full h-32 object-cover">
+                        </div>
+                        <div class="w-40 shrink-0 rounded-[22px] overflow-hidden border border-white/10 bg-white/5">
+                            <img src="./assets/ravinstore-logo.jpg" alt="Info Ravinstore 2" class="w-full h-32 object-cover object-top">
+                        </div>
+                        <div class="w-40 shrink-0 rounded-[22px] overflow-hidden border border-white/10 bg-white/5">
+                            <img src="./assets/ravinstore-logo.jpg" alt="Info Ravinstore 3" class="w-full h-32 object-cover object-center">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel rounded-[28px] p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-white font-semibold">Ringkasan stok</h3>
+                        <span id="jumlahRingkas" class="text-xs text-abuTeks/70"></span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                        <div class="rounded-2xl bg-white/5 p-3">
+                            <p id="jumlahSemua" class="text-2xl font-bold text-white">0</p>
+                            <p class="text-xs text-abuTeks/70 mt-1">Produk</p>
+                        </div>
+                        <div class="rounded-2xl bg-white/5 p-3">
+                            <p id="jumlahReady" class="text-2xl font-bold text-emerald-300">0</p>
+                            <p class="text-xs text-abuTeks/70 mt-1">Ready</p>
+                        </div>
+                        <div class="rounded-2xl bg-white/5 p-3">
+                            <p id="jumlahSold" class="text-2xl font-bold text-red-300">0</p>
+                            <p class="text-xs text-abuTeks/70 mt-1">Sold</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="produk" class="page hidden min-h-screen px-4 py-6 pb-24">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-4 text-sm mb-3 text-abuTeks/70">
+                    <a href="#home" class="hover:text-white transition-colors">Home</a>
+                    <span class="w-1 h-1 rounded-full bg-white/25"></span>
+                    <span class="text-white">Katalog</span>
+                </div>
+                <div class="flex items-start justify-between gap-3 mb-5">
+                    <div>
+                        <p class="text-xs uppercase tracking-[0.25em] text-blue-200/60">Home / Katalog</p>
+                        <h2 class="text-2xl font-bold text-white">Katalog produk</h2>
+                        <p class="text-sm text-abuTeks/70 mt-1">Card produk digeser ke kiri dan kanan.</p>
+                    </div>
+                    <button id="tombolTambahProduk" class="hidden px-4 py-2.5 rounded-xl bg-utama hover:bg-utamaTua text-white text-sm font-semibold shadow-neon">
+                        <i class="fa fa-plus mr-1"></i> Tambah stok
+                    </button>
+                </div>
+
+                <div class="panel rounded-[28px] p-4 mb-4">
+                    <div class="flex flex-col md:flex-row gap-3">
+                        <div class="relative flex-1">
+                            <i class="fa fa-search absolute left-4 top-1/2 -translate-y-1/2 text-abuTeks/40"></i>
+                            <input id="inputCari" type="text" placeholder="Cari nama produk..." class="w-full rounded-2xl bg-white/5 border border-white/10 pl-11 pr-4 py-3 outline-none focus:border-utama">
+                        </div>
+                        <button id="tombolReset" class="px-4 py-3 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                            Reset filter
+                        </button>
+                        <button id="tombolFilterCepat" class="px-4 py-3 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                            <i class="fa fa-sliders mr-1"></i> Filter
+                        </button>
+                    </div>
+                    <div id="wrapKategori" class="flex gap-2 overflow-x-auto scroll-hide mt-3 pb-1"></div>
+                    <div class="flex items-center justify-between mt-3 text-sm">
+                        <span id="produkMetaCount" class="text-abuTeks/70">0 produk</span>
+                        <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-abuTeks/70">Geser kartu ke samping</span>
+                    </div>
+                </div>
+
+                <div id="daftarProduk" class="flex gap-4 overflow-x-auto scroll-hide pb-3 min-h-[320px]"></div>
+                <div id="produkKosong" class="hidden panel rounded-3xl p-10 text-center text-abuTeks/65">
+                    <i class="fa fa-inbox text-4xl mb-3"></i>
+                    <p>Tidak ada produk yang cocok.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="detail" class="page hidden min-h-screen px-4 py-6 pb-24">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-3">
+                    <p class="text-xs uppercase tracking-[0.25em] text-blue-200/60">Halaman / Detail Produk</p>
+                    <h2 class="text-2xl font-bold text-white">Detail produk</h2>
+                </div>
+                <button id="tombolKembali" class="mb-4 inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10">
+                    <i class="fa fa-arrow-left"></i>
+                    <span>Kembali ke produk</span>
+                </button>
+
+                <div class="grid xl:grid-cols-[1.08fr_0.92fr] gap-5">
+                    <div class="panel rounded-[30px] p-4">
+                        <div class="relative overflow-hidden rounded-[24px] border border-white/10">
+                            <div id="galeriUtama" class="flex overflow-x-auto scroll-hide snap-x snap-mandatory bg-black/20 h-[360px] md:h-[500px]"></div>
+                            <div id="overlaySoldDetail" class="hidden absolute inset-0 bg-black/55 flex items-center justify-center">
+                                <span class="px-6 py-2 bg-sold text-white font-extrabold text-4xl border-2 border-white rotate-[-11deg] shadow-2xl">SOLD OUT</span>
+                            </div>
+                        </div>
+                        <div id="thumbnailWrap" class="flex gap-3 overflow-x-auto scroll-hide mt-4 pb-1"></div>
+                    </div>
+
+                    <div class="panel rounded-[30px] p-5">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <p class="text-xs text-blue-200/60 uppercase tracking-[0.25em] mb-2">Detail akun</p>
+                                <h2 id="detailNama" class="text-3xl font-extrabold text-white leading-tight">Nama produk</h2>
+                            </div>
+                            <button id="tombolBagikan" class="w-11 h-11 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center shrink-0">
+                                <i class="fa fa-share-alt text-utama"></i>
+                            </button>
+                        </div>
+
+                        <div id="detailBadge" class="flex flex-wrap gap-2 mt-4"></div>
+                        <div class="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-white/5 border border-white/10 px-4 py-3">
+                            <div class="flex items-center gap-3">
+                                <img src="./assets/ravinstore-logo.jpg" alt="RAVINSTORE" class="w-11 h-11 rounded-xl object-cover border border-white/10">
+                                <div>
+                                    <p class="text-white font-semibold leading-none">RAVINSTORE</p>
+                                    <p class="text-xs text-abuTeks/60 mt-1">Konsultan produk akun game</p>
+                                </div>
+                            </div>
+                            <span class="text-xs text-rose-200 bg-rose-500/10 border border-rose-500/20 px-3 py-1 rounded-full">Admin aktif</span>
+                        </div>
+                        <p id="detailHarga" class="text-3xl font-bold text-utama mt-5">Rp 0</p>
+
+                        <div class="mt-5 rounded-3xl bg-white/4 border border-white/10 p-4">
+                            <div class="flex items-center justify-between gap-3 mb-3">
+                                <h3 class="text-white font-semibold">Spesifikasi akun</h3>
+                                <span id="labelStatus" class="px-3 py-1 rounded-full text-xs bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">Tersedia</span>
+                            </div>
+                            <div id="detailSpek" class="space-y-2 text-sm"></div>
+                        </div>
+
+                        <a id="tombolBeli" href="https://wa.me/6285894266605" target="_blank" class="mt-5 block w-full text-center px-4 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold shadow-neon">
+                            Beli sekarang
+                        </a>
+                        <p class="text-xs text-abuTeks/60 mt-2">Tombol beli langsung menuju WhatsApp resmi. Tombol keranjang dan tanya admin memang dihilangkan.</p>
+
+                        <div id="fiturAdminDetail" class="hidden grid sm:grid-cols-2 gap-3 mt-5">
+                            <button id="tombolToggleSold" class="px-4 py-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/20 text-amber-200 border border-amber-500/20 font-semibold">
+                                Tandai sudah laku
+                            </button>
+                            <button id="tombolHapusProduk" class="px-4 py-3 rounded-2xl bg-red-500/15 hover:bg-red-500/20 text-red-200 border border-red-500/20 font-semibold">
+                                Hapus produk
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="admin" class="page hidden min-h-screen px-4 py-6 pb-24">
+            <div class="max-w-3xl mx-auto">
+                <div class="mb-5">
+                    <p class="text-xs uppercase tracking-[0.25em] text-blue-200/60">Halaman / Admin</p>
+                    <h2 class="text-2xl font-bold text-white">Admin permanen</h2>
+                    <p class="text-sm text-abuTeks/70 mt-1">Halaman ini dipakai untuk mengaktifkan admin permanen dan mengelola stok.</p>
+                </div>
+
+                <div class="panel rounded-[30px] overflow-hidden">
+                    <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Akses admin</h3>
+                            <p class="text-sm text-abuTeks/65 mt-1">Setelah sandi benar, status admin tetap aktif di browser ini.</p>
+                        </div>
+                        <span id="statusAdminPage" class="px-3 py-1.5 rounded-full text-xs bg-rose-500/10 border border-rose-500/20 text-rose-200">
+                            Belum aktif
+                        </span>
+                    </d
